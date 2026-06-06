@@ -15,7 +15,7 @@ declare global {
 const MONGODB_URI = process.env.MONGODB_URI;
 
 // Initialize the cache on the global object to persist across hot reloads in development
-let cached: MongooseCache = global.mongoose || { conn: null, promise: null };
+const cached: MongooseCache = global.mongoose || { conn: null, promise: null };
 
 if (!global.mongoose) {
   global.mongoose = cached;
@@ -41,6 +41,7 @@ async function connectDB(): Promise<typeof mongoose> {
       );
     }
     const options = {
+      dbName: "nextblog",
       bufferCommands: false, // Disable Mongoose buffering
     };
 
